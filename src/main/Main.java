@@ -10,16 +10,16 @@ public class Main {
 
         //Створення поточного масиву будинків
         House[] houses = new House[]{
-                new House(1, 10, 50.5, 2, 2, "Зелена" ),
-                new House(2, 15, 75.0, 5, 3, "Івана Франка"),
-                new House(3, 20,90.0, 9, 4, "Погулянка"),
-                new House(4, 5, 45.3, 1, 1, "Шухевича"),
-                new House(5, 12, 120.0, 7, 3, "Івана Франка"),
-                new House(6, 13, 37.2, 2, 5, "Тютюнників"),
-                new House(7, 54, 210.5, 7, 24, "Високий замок"),
-                new House(8, 1, 30.0, 1, 3,"Зелена"),
-                new House(9, 6, 75.5, 3, 4, "Котрярська"),
-                new House(10,8, 112.9, 9, 12, "Погулянка")
+                new House(10, 50.5, 2, 2, "Зелена" ),
+                new House(15, 75.0, 5, 3, "Івана Франка"),
+                new House(20,90.0, 9, 4, "Погулянка"),
+                new House(5, 45.3, 1, 1, "Шухевича"),
+                new House(12, 120.0, 7, 3, "Івана Франка"),
+                new House(13, 37.2, 2, 5, "Тютюнників"),
+                new House(54, 210.5, 7, 24, "Високий замок"),
+                new House(1, 30.0, 1, 3,"Зелена"),
+                new House(6, 75.5, 3, 4, "Котрярська"),
+                new House(8, 112.9, 9, 12, "Погулянка")
         };
 
 
@@ -29,8 +29,8 @@ public class Main {
         }
 
         System.out.println("\nЯкщо хочете доповнити масив, введіть дані квартири у форматі: ");
-        System.out.print("id, номер квартири, площа, поверх, кількість кімнат, вулиця");
-        System.out.println("Кожну квартиру вводьте з нового рядка. Для завершення введіть '0'.");
+        System.out.print("номер квартири, площа, поверх, кількість кімнат, вулиця.");
+        System.out.println("\nКожну квартиру вводьте з нового рядка. Для завершення введіть '0'.");
         System.out.println("Введіть: ");
 
 
@@ -44,21 +44,20 @@ public class Main {
             if (line.equals("0")) break;
 
             String[] parts = line.split(",");   // розділення по комах введених даних
-            if (parts.length !=6) {
+            if (parts.length !=5) {
                 System.out.println("Помилка! Не було введено 6 значень через кому.");
                 continue;
             }
 
             try{
-                int id = Integer.parseInt(parts[0].trim());
-                int apartmentNumber = Integer.parseInt(parts[1].trim());
-                double area = Double.parseDouble(parts[2].trim());
-                int floor = Integer.parseInt(parts[3].trim());
-                int rooms = Integer.parseInt(parts[4].trim());
-                String street = parts[5].trim();
+                int apartmentNumber = Integer.parseInt(parts[0].trim());
+                double area = Double.parseDouble(parts[1].trim());
+                int floor = Integer.parseInt(parts[2].trim());
+                int rooms = Integer.parseInt(parts[3].trim());
+                String street = parts[4].trim();
 
                 // додавання квартири в список
-                houseList.add(new House(id, apartmentNumber, area, floor, rooms, street));
+                houseList.add(new House(apartmentNumber, area, floor, rooms, street));
             } catch (NumberFormatException e){
                 System.out.println("Помилка! Не правилно введений формат числових значень.");
             }

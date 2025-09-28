@@ -1,6 +1,8 @@
 package house;
 
 public class House {
+    private static int counter =1;  // лічильник для автоматичного запису id
+
     private int id;                 // ідентифікатор
     private int apartmentNumber;    // номер квартири
     private double area;            // площа
@@ -10,8 +12,8 @@ public class House {
 
 
     // Конструктор
-    public House(int id, int apartmentNumber, double area, int floor, int rooms, String street){
-        this.id= id;
+    public House(int apartmentNumber, double area, int floor, int rooms, String street){
+        this.id= counter++; // щоразу при створенні обєкта буде автоматично створюватися id
         this.apartmentNumber=apartmentNumber;
         this.area=area;
         this.floor=floor;
